@@ -16,19 +16,7 @@
 .hero-title-last { color: var(--accent); }
 
 .hero-identity {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
   margin-top: 1.75rem;
-}
-
-.hero-portrait {
-  display: block;
-  flex: 0 0 auto;
-  width: 4.75rem;
-  height: 4.75rem;
-  object-fit: cover;
-  image-rendering: pixelated;
 }
 
 .hero-name {
@@ -91,8 +79,7 @@
 @media (max-width: 480px) {
   .hero { padding-top: 2.5rem; }
   .hero .hero-title { font-size: clamp(2.45rem, 10.8vw, 3.15rem); }
-  .hero-identity { gap: 0.85rem; margin-top: 1.5rem; }
-  .hero-portrait { width: 4rem; height: 4rem; }
+  .hero-identity { margin-top: 1.5rem; }
   .hero-name { font-size: 1.4rem; }
   .hero-role { gap: 0.05rem 0.5rem; font-size: 0.8rem; }
   .hero .hero-intro { margin-top: 1rem; font-size: 0.9375rem; }

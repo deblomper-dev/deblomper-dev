@@ -10,22 +10,10 @@ export function About() {
             <h2 id="about-heading" className="story-heading reveal reveal-heading">
               The person<br />behind the code.
             </h2>
-            <figure className="about-portrait reveal">
-              {/* Static asset: this Vite runtime does not use the Next image optimizer. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/ankit-portrait.webp"
-                alt="Pixel art portrait of Ankit Kumar"
-                width={640}
-                height={640}
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>
-                <span className="about-person-name">{site.name}</span>
-                <span className="about-person-alias">On the internet as {site.alias}.</span>
-              </figcaption>
-            </figure>
+            <div className="about-person-meta reveal">
+              <span className="about-person-name">{site.name}</span>
+              <span className="about-person-alias">On the internet as {site.alias}.</span>
+            </div>
           </div>
           <div className="about-narrative">
             {about.map((paragraph) => (

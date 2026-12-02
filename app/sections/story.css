@@ -18,22 +18,11 @@
 
 .about-person { min-width: 0; }
 
-.about-portrait {
+.about-person-meta {
   display: grid;
   justify-items: start;
-  margin-top: 2rem;
-}
-
-.about-portrait img {
-  display: block;
-  width: min(100%, 19rem);
-  height: auto;
-}
-
-.about-portrait figcaption {
-  display: grid;
   gap: 0.2rem;
-  margin-top: 0.75rem;
+  margin-top: 2rem;
 }
 
 .about-person-name {
@@ -496,14 +485,10 @@
   .contact-layout { grid-template-columns: 1fr; }
 
   .about-person {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 2rem;
+    display: block;
   }
 
-  .about-portrait { margin-top: 0; }
-  .about-portrait img { width: min(100%, 15rem); }
+  .about-person-meta { margin-top: 1.5rem; }
   .about-narrative { padding-top: 0; }
   .stack-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
@@ -538,15 +523,6 @@
 
   .about-person { display: block; }
 
-  .about-portrait {
-    display: flex;
-    align-items: end;
-    gap: 1rem;
-    margin-top: 1.5rem;
-  }
-
-  .about-portrait img { width: min(48%, 10rem); }
-  .about-portrait figcaption { margin-block: 0 0.5rem; }
   .about-person-name { font-size: 1.25rem; }
   .about-person-alias { font-size: 0.875rem; }
   .about-narrative p:first-child { font-size: 1.125rem; }

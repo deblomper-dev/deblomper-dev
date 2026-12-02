@@ -14,9 +14,6 @@ export function Hero() {
               <span className="hero-title-last">ground up<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="currentColor" /></svg></span>
             </h1>
             <div className="hero-identity">
-              {/* This Vite build serves the pre-optimized local WebP directly. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="hero-portrait" src="/ankit-portrait-160.webp" alt="" width={160} height={160} decoding="async" />
               <div>
                 <p className="hero-name">I’m {site.name}.</p>
                 <p className="hero-role"><span>{site.role}</span><span className="hero-alias">/{site.alias}</span></p>

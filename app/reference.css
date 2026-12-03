@@ -153,6 +153,7 @@ body { background: var(--red); color: var(--black); font-family: var(--font-manr
 .reference-form .contact-form-intro { margin: 0.3rem 0 1.2rem; color: #555; font-size: 0.95rem; }
 .reference-form label { margin-bottom: 0.35rem; color: var(--black); font-size: 0.85rem; font-weight: 700; }
 .reference-form input:not([name="hp_field"]), .reference-form textarea { border: 2px solid var(--black); border-radius: 0; background: #fff; color: var(--black); font-family: var(--font-manrope), sans-serif; }
+.reference-form input::placeholder, .reference-form textarea::placeholder { color: #767676; opacity: 1; }
 .reference-form input:focus-visible, .reference-form textarea:focus-visible { outline: 3px solid var(--red); outline-offset: 0; box-shadow: none; }
 .reference-form .border-rule { border-color: var(--black); }
 .reference-form button[type="submit"] { min-height: 44px; padding: 0.8rem 1rem; border: 2px solid var(--black); border-radius: 0; background: var(--black); color: var(--red); font: 500 0.76rem/1.3 var(--font-mono), monospace; }

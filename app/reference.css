@@ -67,7 +67,7 @@ body { background: var(--red); color: var(--black); font-family: var(--font-manr
 .top-status { color: #ddd; text-align: center; }
 .reference-topbar .header-actions { display: flex; gap: 1.25rem; }
 .reference-topbar nav ul { gap: 0.9rem; }
-.reference-topbar .nav-link { min-height: 34px; padding: 0; color: #fff; font: 400 0.7rem/1.2 var(--font-mono), monospace; }
+.reference-topbar .nav-link { display: flex; align-items: center; min-height: 34px; padding: 0; color: #fff; font: 400 0.7rem/1.2 var(--font-mono), monospace; }
 .reference-topbar .nav-link[aria-current="page"] { color: var(--paper); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .reference-topbar .nav-contact { min-height: 34px; margin: 0; border: 0; background: transparent; color: #fff; }
 .reference-topbar .nav-contact:hover { background: transparent; color: var(--paper); }

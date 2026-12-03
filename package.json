@@ -10,7 +10,7 @@
     "start": "node dist/server.js",
     "preview": "vite preview",
     "lint": "eslint",
-    "test": "tsx --test lib/*.test.ts lib/github/*.test.ts",
+    "test": "tsx --test lib/*.test.ts lib/github/*.test.ts scripts/deploy-paisa.test.mjs",
     "test:seo": "node --test scripts/seo-smoke.test.mjs",
     "next:dev": "next dev",
     "next:build": "next build"

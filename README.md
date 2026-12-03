@@ -87,3 +87,15 @@ Copy `.env.example` to `.env` and configure the mail API and Cloudflare Turnstil
 Docker builds exclude environment files and use only the public `NEXT_PUBLIC_TURNSTILE_SITE_KEY` build argument. Compose passes this value from the shell or `.env`; rebuild the image after changing it. Mail credentials, the Turnstile secret, and the GitHub token are supplied at runtime through Compose's environment configuration.
 
 The Compose deployment expects an existing `web` network with Traefik configured for the `websecure` entrypoint and `letsencrypt` resolver. Deploy with `docker compose up -d --build`. For a direct image build, pass `--build-arg NEXT_PUBLIC_TURNSTILE_SITE_KEY=your_public_site_key` to `docker build`.
+
+# CI and deployment to paisa
+
+GitHub Actions runs a clean Node.js 24 install, lint, unit and deployment tests, a production build, and the SEO smoke tests for pull requests and pushes to `main`. Successful pushes to `main` deploy to `paisa`; the workflow can also be run manually from `main`.
+
+The GitHub environment `paisa` permits deployments from `main` only. It stores the secret `PAISA_SSH_KEY` and variables `PAISA_HOST` and `PAISA_KNOWN_HOSTS`. The dedicated SSH key is restricted to `/usr/local/sbin/deploy-deblomperr-paisa /root/deblomperr-ci`; it cannot open a shell or forward connections.
+
+The server uses `/root/deblomperr-ci` as a clean deployment checkout. Its ignored `.env` links to `/root/deblomperr/.env`, so production credentials remain on the server. The original checkout is retained because its history differs from this repository. Both deployments use the existing Compose project `deblomperr`, service `app`, and Traefik network `web`.
+
+`scripts/deploy-paisa.sh` is installed at `/usr/local/sbin/deploy-deblomperr-paisa` on the server. It accepts only the exact current `main` SHA, requires a clean checkout, fast-forwards without resetting files, builds before replacing the service, and waits for the existing container healthcheck. Deployments are serialized. If this script changes, reinstall the server copy before deploying.
+
+A failed build leaves the running container in place. A failed healthcheck fails the workflow; rollback is manual: revert the bad change on `main` and push so the same checks verify and deploy the revert. Keep the server checkout on `main` for subsequent deployments. Keep `main` and the GitHub deployment environment limited to trusted maintainers, because production builds execute repository code on the server.

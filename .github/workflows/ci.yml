@@ -1,0 +1,57 @@
+name: CI and deploy to paisa
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint, test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npm run test:seo
+
+  deploy:
+    name: Deploy to paisa
+    needs: checks
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: paisa
+    concurrency:
+      group: deploy-paisa
+      cancel-in-progress: false
+    steps:
+      - name: Deploy the checked commit over SSH
+        env:
+          PAISA_HOST: ${{ vars.PAISA_HOST }}
+          PAISA_KNOWN_HOSTS: ${{ vars.PAISA_KNOWN_HOSTS }}
+          PAISA_SSH_KEY: ${{ secrets.PAISA_SSH_KEY }}
+          DEPLOY_SHA: ${{ github.sha }}
+        run: |
+          test -n "$PAISA_HOST" && test -n "$PAISA_KNOWN_HOSTS" && test -n "$PAISA_SSH_KEY"
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$PAISA_SSH_KEY" > ~/.ssh/paisa
+          printf '%s\n' "$PAISA_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -T -i ~/.ssh/paisa -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o ConnectTimeout=15 \
+            "root@$PAISA_HOST" "$DEPLOY_SHA"

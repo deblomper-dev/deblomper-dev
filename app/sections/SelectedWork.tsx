@@ -9,8 +9,8 @@ export function SelectedWork() {
     <section id="work-heading" aria-labelledby="work-label" className="section selected-work">
       <div className="container">
         <div className="work-section-heading reveal">
-          <h2 id="work-label">Selected work<span className="work-heading-dot">.</span></h2>
-          <p>Ideas turned into tools.<br />Built, shipped, and kept running.</p>
+          <h2 id="work-label">What I’ve built</h2>
+          <p>{featuredProjects.length} of {projects.length} projects. Built, shipped, and kept running.</p>
         </div>
       </div>
       <ProjectRows projects={featuredProjects} label="Selected projects" />

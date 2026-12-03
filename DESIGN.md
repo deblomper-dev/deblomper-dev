@@ -2,37 +2,25 @@
 
 **Direction**
 
-Ankit Kumar’s portfolio combines a personal pixel-art portrait with interactive system diagrams. Use open compositions and full-width color sections. The work, its architecture, and the person behind it provide the visual interest.
+Ankit Kumar’s portfolio uses a bold editorial system: red, black and paper, oversized Archivo typography, IBM Plex Mono utility labels, square-cornered buttons, hard black rules and offset card shadows. Do not use yellow or amber. The existing projects and live services are the proof; keep the interface direct and high contrast.
 
 **Surfaces**
 
-Section colors live in `app/globals.css`. Each section sets `--section-background`; secondary text and separators derive from that surface.
+Visual tokens live in `app/reference.css`; implementation and component styles live alongside the existing sections. The header is a black utility strip, the Hero and Contact use red, Work and About use paper, the four-habits section is black, and the footer is black. Dark mode keeps this palette while shifting paper to its darker equivalent. Navigation highlights and text selection use paper; open-source status dots use neutral gray.
 
-| Region | Light | Dark |
-| --- | --- | --- |
-| Hero | Warm ivory `#f6efdf` | Slate `#20263a` |
-| Work | Cool white `#f5f6fa` | Navy `#171c2b` |
-| Approach | Sage `#e3ebdb` | Pine `#1c332e` |
-| About | Peach `#f3e1d5` | Plum `#362830` |
-| Contact | Periwinkle `#e1e6f8` | Indigo `#27355a` |
-| Footer | Blue gray `#d8ddeb` | Deep navy `#111827` |
-
-Project rows alternate the existing `--bone-2` and `--accent-soft` surfaces. Keep two projects per desktop row and one per mobile row. Backgrounds span the viewport. Project containers have no enclosing border, frame, or shadow.
+Project cards use a white surface, 3px black outline and offset black shadow. Two projects sit side by side on desktop and stack on mobile. Project-specific artwork remains inside the card. Project details and the full collection use the same border, paper and red vocabulary.
 
 **Type and layout**
 
-- Bricolage Grotesque for headings and identity; Manrope for reading and controls.
-- JetBrains Mono is reserved for code, technologies, and diagram annotations.
-- Fluid display type stays at or below 6rem. Keep full names intact and preserve comfortable mobile wrapping.
-- Use generous section spacing, restrained separators, and clear relationships between titles, descriptions, and actions.
-- Primary project links pair text with a round arrow. Keep links accessible without hover.
+- Archivo Black for display, Archivo for reading and controls, IBM Plex Mono for utility labels, status, and technology metadata.
+- The homepage follows the supplied reference’s order: service proof in the Hero, projects, four principles, skills and biography, then direct contact and the working form.
+- Use full-bleed section color, an even content grid, square actions, visible focus and comfortable mobile wrapping.
+- Preserve project links, live service URLs, counts, contact details, SEO metadata and functional navigation.
 
 **Motion and interaction**
 
-The hero’s 3D assembly changes its core and board palettes when a system is selected. Preserve pointer and keyboard rotation, with Home resetting the view. Keep the model and project diagrams free of visible playback controls and drag/reset toolbars. Project diagrams animate connections and project-specific activity. Pause continuous motion offscreen and in background tabs; respect reduced-motion preferences.
-
-The full collection has accessible filters for all projects, live apps, and open source. Counts and results derive from the project data.
+Keep the existing project-artwork interactions, visible link states, accessible project filters and reduced-motion support. No Hero system model or system selector.
 
 **Identity and content**
 
-Use the full name Ankit Kumar and alias deblomper. The supplied transparent portrait has a small 160px WebP for the hero and a lazy-loaded 640px WebP for About. Preserve factual project descriptions, source visibility, contact details, SEO metadata, and working navigation when refining the presentation.
+Use the full name Ankit Kumar and alias deblomper. Keep factual project descriptions and open-to-work state sourced from project data. The contact form continues to submit through the existing API.

@@ -310,7 +310,7 @@ export function ContactForm() {
         </button>
 
         <span className="font-mono text-[10px] text-ink-faint uppercase">
-          Sent with NubMail
+          Sent with Postnuva
         </span>
       </div>
     </form>

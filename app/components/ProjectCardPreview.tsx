@@ -46,7 +46,7 @@ const deploymentDiagram = (
     <text className="card-svg-label" x="67" y="180" textAnchor="middle">GitHub</text>
     <rect className="card-svg-shade" x="169" y="48" width="192" height="212" rx="16" />
     <rect className="card-svg-paper card-svg-outline" x="162" y="40" width="192" height="212" rx="16" />
-    <text className="card-svg-brand" x="181" y="71">halvo</text>
+    <text className="card-svg-brand" x="181" y="71">App Orbit</text>
     <path className="card-svg-icon" d="m318 56 8 8-8 8m-11-16-8 8 8 8" />
     <path className="card-svg-rule" d="M162 88h192" />
     <rect className="card-svg-soft" x="181" y="109" width="153" height="41" rx="7" />
@@ -97,7 +97,7 @@ const mailDiagram = (
       <rect className="card-svg-paper" x="247" y="158" width="28" height="20" rx="2" />
       <path className="card-svg-icon" d="M252 164h18m-18 5h12" />
     </g>
-    <text className="card-svg-inverse-brand" x="261" y="213" textAnchor="middle">NubMail</text>
+    <text className="card-svg-inverse-brand" x="261" y="213" textAnchor="middle">Postnuva</text>
     {protocols.map(({ label, y }) => (
       <g key={label}>
         <rect className="card-svg-paper card-svg-outline" x="394" y={y} width="108" height="58" rx="10" />

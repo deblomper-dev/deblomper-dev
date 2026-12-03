@@ -27,8 +27,8 @@ export const hero = {
 
 /** Services that are up right now. Checked against the live hosts, not asserted. */
 export const liveServices = [
-  { label: "Deployment platform", host: "halvo.nubcoders.com", href: "https://halvo.nubcoders.com", description: "Container provisioning & log streaming" },
-  { label: "Mail stack", host: "mails.nubcoders.com", href: "https://mails.nubcoders.com", description: "Self-hosted Postfix + Dovecot infrastructure" },
+  { label: "App Orbit", host: "apporbit.cloud", href: "https://apporbit.cloud", description: "Container provisioning & log streaming" },
+  { label: "Postnuva", host: "postnuva.com", href: "https://postnuva.com", description: "Self-hosted Postfix + Dovecot infrastructure" },
   { label: "Media API", host: "api.nubcoders.com", href: "https://api.nubcoders.com", description: "Async stream & metadata extraction service" },
 ] as const;
 
@@ -36,7 +36,7 @@ export const liveServices = [
 export const principles = [
   {
     label: "Operate what you build",
-    body: "I maintain the services I build — Halvo, NubMail, and Ytube API run live 24/7 on my own infrastructure. Real operational feedback (container leaks, SMTP quirks, upstream API breaking changes) drives reliable design far better than local mocks.",
+    body: "I maintain the services I build — App Orbit and Postnuva run live on my own infrastructure. Real operational feedback (container leaks, SMTP quirks, upstream API breaking changes) drives reliable design far better than local mocks.",
   },
   {
     label: "Strict input validation at the boundary",

@@ -19,7 +19,7 @@
   --rule: #d9dbd4;
   --rule-strong: #a5a9b4;
   --live-green: #438451;
-  --live-amber: #9c6815;
+  --live-amber: var(--ink-faint);
   --success: #287140;
   --danger: #b42c37;
   --font-bricolage: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -50,7 +50,7 @@
   --rule: #394057;
   --rule-strong: #68738c;
   --live-green: #a4d4ad;
-  --live-amber: #eac480;
+  --live-amber: var(--ink-faint);
   --success: #a4d4ad;
   --danger: #ffa6b0;
   color-scheme: dark;
@@ -105,8 +105,8 @@
   .arrow { display: inline-block; transition: transform 200ms var(--ease-out); }
   .btn-press { transition: transform 150ms var(--ease-out), background-color 150ms ease, border-color 150ms ease; }
   .btn-press:active, .primary-button:active { transform: scale(0.98); }
-  .primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 18px; min-height: 54px; padding: 13px 23px; border-radius: 8px; color: #fff; background: #2947e8; font-size: 14px; font-weight: 700; transition: background-color 180ms ease, transform 150ms var(--ease-out); }
-  .primary-button svg, .text-link svg { width: 20px; height: 20px; }
+  .primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 10px 18px; border-radius: 7px; color: #fff; background: #2947e8; font-size: 14px; font-weight: 700; transition: background-color 180ms ease, transform 150ms var(--ease-out); }
+  .primary-button svg, .text-link svg { width: 18px; height: 18px; }
   .text-link { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 14px; font-weight: 650; }
   .text-link svg { transition: transform 200ms var(--ease-out); }
   .site-header { position: sticky; top: 0; z-index: 50; background: var(--bone); border-bottom: 1px solid var(--rule); }
@@ -117,7 +117,7 @@
   .header-actions { display: flex; align-items: center; gap: 24px; }
   .nav-link { display: block; padding: 12px 18px; font-size: 14px; font-weight: 600; transition: color 150ms ease; }
   .nav-link[aria-current="page"] { color: var(--accent); text-decoration: underline; text-underline-offset: 7px; }
-  .nav-contact { margin-left: 14px; padding: 10px 20px; background: var(--ink); color: var(--bone); border-radius: 7px; }
+  .nav-contact { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-left: 14px; padding: 8px 16px; background: var(--ink); color: var(--bone); border-radius: 6px; }
   .theme-toggle { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; color: var(--ink-muted); border: 1px solid var(--rule); border-radius: 50%; transition: background-color 150ms ease; }
   .theme-icon-light { display: block; }
   .theme-icon-dark { display: none; }
@@ -193,7 +193,7 @@
   .hero-title { font-size: clamp(42px, 10.9vw, 52px); }
   .hero-intro { margin-top: 23px; font-size: 15px; }
   .hero-actions { column-gap: 21px; row-gap: 6px; margin-top: 24px; }
-  .primary-button { min-height: 50px; padding-inline: 17px; font-size: 13px; }
+  .primary-button { min-height: 46px; padding-inline: 15px; font-size: 13px; }
   .text-link { font-size: 12px; gap: 6px; }
   .text-link svg { width: 16px; height: 16px; }
   .availability { margin-top: 18px; }

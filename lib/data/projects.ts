@@ -8,15 +8,15 @@ import type { Project } from "./types";
 export const projects: Project[] = [
   {
     slug: "halvo",
-    name: "Halvo",
+    name: "App Orbit",
     kind: "Deployment platform",
     lang: "TypeScript",
     since: "2025-03",
     source: "private",
     summary:
-      "Connect a GitHub repository and Halvo detects or generates a Dockerfile, builds the image, and streams the build log over a WebSocket while the container comes up.",
+      "Connect a GitHub repository and App Orbit detects or generates a Dockerfile, builds the image, and streams the build log over a WebSocket while the container comes up.",
     tags: ["TypeScript", "Docker Engine API", "Express", "React", "PostgreSQL", "Redis"],
-    liveUrl: "https://halvo.nubcoders.com",
+    liveUrl: "https://apporbit.cloud",
     featured: true,
     architecture: [
       {
@@ -46,14 +46,14 @@ export const projects: Project[] = [
       },
     ],
     body: [
-      "Halvo is the largest thing here by some distance, and the one that taught me the most about the gap between a deploy that works and a deploy that keeps working. It takes a Git reference or a prebuilt image and puts a running, addressable container behind it.",
+      "App Orbit is the largest thing here by some distance, and the one that taught me the most about the gap between a deploy that works and a deploy that keeps working. It takes a Git reference or a prebuilt image and puts a running, addressable container behind it.",
       "The frontend is React 18; the backend is Express on TypeScript. Neither is interesting on its own. What matters is the layer underneath: a Docker Engine API client that has to stay correct when a build fails halfway, when a user closes the tab mid-stream, or when a previous deploy left resources behind. Orphan reclamation and a CLI fallback for the socket exist because both of those happened.",
       "Credit deduction is modelled as a state machine rather than a counter, so a container that dies during provisioning does not silently bill. That decision came out of a bug, not a design doc.",
     ],
   },
   {
     slug: "nubmail",
-    name: "NubMail",
+    name: "Postnuva",
     kind: "Mail infrastructure",
     lang: "TypeScript",
     since: "2025-10",
@@ -61,7 +61,7 @@ export const projects: Project[] = [
     summary:
       "A self-hosted mail stack — Postfix out, Dovecot for IMAP and POP3, a hand-written SMTP receiver in — with a dashboard for domains, mailboxes and API sending.",
     tags: ["Next.js", "React 19", "PostgreSQL", "Postfix", "Dovecot", "Docker"],
-    liveUrl: "https://mails.nubcoders.com",
+    liveUrl: "https://postnuva.com",
     featured: true,
     architecture: [
       {
@@ -86,7 +86,7 @@ export const projects: Project[] = [
       },
     ],
     body: [
-      "NubMail exists because transactional email vendors are a recurring tax on small projects, and because I wanted to know what is actually involved. The answer is: more than the pricing pages suggest, and less than the folklore.",
+      "Postnuva exists because transactional email vendors are a recurring tax on small projects, and because I wanted to know what is actually involved. The answer is: more than the pricing pages suggest, and less than the folklore.",
       "The dashboard is Next.js and React 19 — configure DNS records, create mailboxes, delegate access to a team, send programmatically over REST. Behind it, Postfix handles delivery and DKIM signing, Dovecot handles client sync, and a small Node receiver handles ingress so I control parsing and storage rather than shelling out to a delivery agent.",
       "Deliverability is the whole game, so the SPF, DKIM and DMARC verification tooling is not a nicety — it is the difference between working software and a spam folder.",
     ],
@@ -103,7 +103,7 @@ export const projects: Project[] = [
     tags: ["Python 3.13", "FastAPI", "Redis", "Deno", "yt-dlp", "Docker"],
     liveUrl: "https://api.nubcoders.com",
     codeUrl: "https://github.com/nub-coders/ytube_api",
-    featured: true,
+    featured: false,
     architecture: [
       {
         label: "Signature resolution",
@@ -142,7 +142,7 @@ export const projects: Project[] = [
       "Streams HD audio and video into Telegram group voice chats from a pool of assistant clients, with address-level SSRF checks on every remote URL and a sweeper for idle calls.",
     tags: ["Python 3.13", "Pyrogram", "PyTgCalls", "MongoDB", "asyncio", "yt-dlp"],
     codeUrl: "https://github.com/nub-coders/nub-music-bot",
-    featured: true,
+    featured: false,
     architecture: [
       {
         label: "Assistant pool",

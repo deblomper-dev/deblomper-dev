@@ -1,36 +1,37 @@
-import { SystemPlayground } from "@/app/components/SystemPlayground";
+import { projects } from "@/lib/data/projects";
 import { site } from "@/lib/data/site";
 import "./hero.css";
 
 export function Hero() {
+  const liveProjects = projects.filter((project) => project.featured && project.liveUrl);
+
   return (
-    <section id="top" className="hero" aria-labelledby="hero-heading">
+    <section id="top" className="hero reference-hero" aria-labelledby="hero-heading">
       <div className="container">
+        <h1 id="hero-heading" className="hero-wordmark">{site.alias}</h1>
         <div className="hero-grid">
           <div className="hero-copy">
-            <h1 id="hero-heading" className="hero-title">
-              <span>Good systems.</span>
-              <span>Built from the</span>
-              <span className="hero-title-last">ground up<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="currentColor" /></svg></span>
-            </h1>
-            <div className="hero-identity">
-              <div>
-                <p className="hero-name">I’m {site.name}.</p>
-                <p className="hero-role"><span>{site.role}</span><span className="hero-alias">/{site.alias}</span></p>
-              </div>
+            <h2 className="hero-pitch">{site.name} builds backend systems and runs the servers they live on.</h2>
+            <p className="hero-intro">Deployment platforms, mail infrastructure, media APIs, and Telegram tools. Mostly TypeScript and Python, with Zig and C++ when I want to see the layer underneath.</p>
+            <div className="hero-actions reference-buttons">
+              <a href="#work-heading" className="reference-button reference-button--filled">See what I run</a>
+              <a href={`https://github.com/${site.handle}`} target="_blank" rel="noreferrer noopener" className="reference-button">GitHub</a>
             </div>
-            <p className="hero-intro">I build deployment platforms, backend systems, and things that keep running.</p>
-            <div className="hero-actions">
-              <a href="#work-heading" className="primary-button">Explore my work <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
-              <a href={`https://github.com/${site.handle}`} target="_blank" rel="noreferrer noopener" className="text-link">Find me on GitHub <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
-            </div>
-            {site.openToWork ? <p className="availability"><span aria-hidden="true" />Open to good opportunities</p> : null}
           </div>
-          <SystemPlayground />
-        </div>
-        <div className="hero-footnote">
-          <span>Independent thinking. Hands-on engineering.</span>
-          <span>Building at <a href={site.workAccount} target="_blank" rel="noreferrer noopener">nub-coders</a> since {site.publishingSince}</span>
+          <aside className="live-panel" aria-label="Services running right now">
+            <h3>Running right now</h3>
+            <ul>
+              {liveProjects.map((project) => (
+                <li key={project.slug}>
+                  <span className="live-square" aria-hidden="true" />
+                  <b>{project.name}</b>
+                  <a href={project.liveUrl!} target="_blank" rel="noreferrer noopener">
+                    {project.liveUrl!.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </aside>
         </div>
       </div>
     </section>

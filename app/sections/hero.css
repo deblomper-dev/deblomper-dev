@@ -3,8 +3,8 @@
 }
 
 .hero .hero-grid {
-  grid-template-columns: 1.08fr 1fr;
-  gap: 3rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
 }
 
 .hero .hero-title {
@@ -60,7 +60,6 @@
 }
 
 @media (max-width: 1050px) and (min-width: 801px) {
-  .hero .hero-grid { gap: 1.5rem; }
   .hero .hero-title { font-size: clamp(3rem, 5.45vw, 3.6rem); }
   .hero .hero-actions { gap: 0.4rem 1rem; }
 }

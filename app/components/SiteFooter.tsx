@@ -10,10 +10,7 @@ export function SiteFooter() {
       <div className="container">
         <div className="footer-topline reveal">
           <div className="footer-signature">
-            <Link href="/#top" className="footer-name" aria-label={`${site.name}, back to top`}>
-              {site.name}<span aria-hidden="true">.</span>
-            </Link>
-            <p>{site.role}, building under {site.alias}.</p>
+            <p>{site.name}, building as {site.alias}</p>
           </div>
           <Link href="/#top" className="footer-back">
             Back to top
